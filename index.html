@@ -1,0 +1,570 @@
+import React, { useMemo, useState, useEffect } from "react";
+
+// Single‑file React website for DH Realtor
+// Styling: Tailwind CSS (assumed available)
+// No external data calls; all content is static and editable in this file.
+
+const PROJECTS = [
+  {
+    name: "HLP Galleria",
+    city: "Zirakpur",
+    state: "Punjab",
+    type: "Commercial",
+    status: "Operational",
+    price: "Price on request",
+    tags: ["Retail", "Showrooms", "High Footfall"],
+  },
+  {
+    name: "The Zirk",
+    city: "Zirakpur",
+    state: "Punjab",
+    type: "Commercial",
+    status: "Under Construction",
+    price: "Price on request",
+    tags: ["Offices", "Retail"],
+  },
+  {
+    name: "ESCON Homes",
+    city: "Zirakpur",
+    state: "Punjab",
+    type: "Residential",
+    status: "Ready to Move",
+    price: "Price on request",
+    tags: ["Premium", "Gated"],
+  },
+  {
+    name: "Affinity Belgravia",
+    city: "Mohali",
+    state: "Punjab",
+    type: "Residential",
+    status: "New Launch",
+    price: "Price on request",
+    tags: ["Luxury", "High‑rise"],
+  },
+  {
+    name: "Northview Homez",
+    city: "Zirakpur",
+    state: "Punjab",
+    type: "Residential",
+    status: "Under Construction",
+    price: "Price on request",
+    tags: ["Spacious", "Family‑friendly"],
+  },
+];
+
+const SERVICES = [
+  {
+    title: "Buy / Sell / Lease",
+    desc: "Residential, Commercial & SCO/Showrooms — end‑to‑end assistance.",
+  },
+  {
+    title: "Home Loans Help",
+    desc: "Bank tie‑ups for smooth sanction and best possible rates.",
+  },
+  {
+    title: "RERA‑Compliant Guidance",
+    desc: "Transparent paperwork and developer due‑diligence.",
+  },
+  {
+    title: "NRI / Investor Desk",
+    desc: "Portfolio planning, site visits, and managed resale.",
+  },
+];
+
+function Badge({ children }) {
+  return (
+    <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+      {children}
+    </span>
+  );
+}
+
+function SectionTitle({ eyebrow, title, subtitle }) {
+  return (
+    <div className="mx-auto max-w-3xl text-center">
+      {eyebrow && (
+        <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-emerald-600">
+          {eyebrow}
+        </div>
+      )}
+      <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-gray-900">
+        {title}
+      </h2>
+      {subtitle && (
+        <p className="mt-3 text-gray-600 leading-relaxed">{subtitle}</p>
+      )}
+    </div>
+  );
+}
+
+function Nav() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const handler = () => setOpen(false);
+    window.addEventListener("hashchange", handler);
+    return () => window.removeEventListener("hashchange", handler);
+  }, []);
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-gray-200/70 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-6">
+        <a href="#home" className="flex items-center gap-3">
+          <div className="h-9 w-9 rounded-2xl bg-emerald-600 text-white grid place-items-center font-bold">DH</div>
+          <div className="leading-tight">
+            <div className="font-bold tracking-tight">DH Realtor</div>
+            <div className="text-xs text-gray-500">Unit 60, 2nd Flr, La‑Mer by K.S. Group</div>
+          </div>
+        </a>
+        <nav className="hidden gap-6 text-sm font-medium md:flex">
+          <a href="#projects" className="hover:text-emerald-600">Projects</a>
+          <a href="#services" className="hover:text-emerald-600">Services</a>
+          <a href="#about" className="hover:text-emerald-600">About</a>
+          <a href="#faq" className="hover:text-emerald-600">FAQ</a>
+          <a href="#contact" className="hover:text-emerald-600">Contact</a>
+        </nav>
+        <div className="hidden md:flex items-center gap-3">
+          <a
+            href="https://wa.me/918556882485?text=Hi%20DH%20Realtor%2C%20I%20am%20interested%20in%20a%20property."
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+          >
+            WhatsApp
+          </a>
+          <a href="#contact" className="rounded-xl border border-emerald-600 px-4 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50">
+            Book a Site Visit
+          </a>
+        </div>
+        <button
+          onClick={() => setOpen((s) => !s)}
+          className="inline-flex items-center rounded-xl border px-3 py-2 text-sm md:hidden"
+          aria-label="Toggle Menu"
+        >
+          {open ? "✕" : "☰"}
+        </button>
+      </div>
+      {open && (
+        <div className="md:hidden border-t border-gray-200/70 bg-white">
+          <div className="mx-auto max-w-7xl px-4 py-3 grid gap-2 text-sm">
+            <a href="#projects" className="py-2" onClick={() => setOpen(false)}>Projects</a>
+            <a href="#services" className="py-2" onClick={() => setOpen(false)}>Services</a>
+            <a href="#about" className="py-2" onClick={() => setOpen(false)}>About</a>
+            <a href="#faq" className="py-2" onClick={() => setOpen(false)}>FAQ</a>
+            <a href="#contact" className="py-2" onClick={() => setOpen(false)}>Contact</a>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="home" className="relative isolate">
+      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-emerald-50 via-white to-cyan-50" />
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:px-6 lg:py-24">
+        <div>
+          <Badge>Mohali • Zirakpur • Chandigarh Tricity</Badge>
+          <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-gray-900 md:text-5xl">
+            Trusted Real Estate Advisory — <span className="text-emerald-600">DH Realtor</span>
+          </h1>
+          <p className="mt-4 text-gray-600 md:text-lg">
+            Residential & Commercial properties with transparent guidance, site visits, loan assistance, and end‑to‑end paperwork.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#projects" className="rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-700">
+              Explore Projects
+            </a>
+            <a href="#contact" className="rounded-xl border border-emerald-600 px-5 py-3 text-sm font-semibold text-emerald-700 hover:bg-emerald-50">
+              Talk to an Expert
+            </a>
+          </div>
+          <div className="mt-6 grid grid-cols-3 items-center gap-4 text-center text-sm text-gray-700">
+            <div className="rounded-2xl bg-white p-4 shadow-sm">
+              <div className="text-xl font-bold text-emerald-700">RERA‑aware</div>
+              <div className="mt-1 text-xs text-gray-500">Guided documentation</div>
+            </div>
+            <div className="rounded-2xl bg-white p-4 shadow-sm">
+              <div className="text-xl font-bold text-emerald-700">Local Experts</div>
+              <div className="mt-1 text-xs text-gray-500">Zirakpur • Mohali</div>
+            </div>
+            <div className="rounded-2xl bg-white p-4 shadow-sm">
+              <div className="text-xl font-bold text-emerald-700">One‑stop</div>
+              <div className="mt-1 text-xs text-gray-500">Site to Registry</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div className="relative">
+            <div className="absolute -inset-4 rounded-3xl bg-emerald-100 blur-2xl" />
+            <div className="relative overflow-hidden rounded-3xl border bg-white shadow-xl">
+              {/* Placeholder hero image */}
+              <div className="aspect-[4/3] w-full bg-[url('https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1600&auto=format&fit=crop')] bg-cover bg-center"/>
+              <div className="grid grid-cols-3 gap-4 p-4">
+                {[
+                  "Gated Communities",
+                  "Retail & SCO",
+                  "Offices & Co‑working",
+                ].map((t) => (
+                  <div key={t} className="rounded-xl border px-3 py-2 text-center text-xs font-medium text-gray-700">
+                    {t}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Projects() {
+  const [query, setQuery] = useState("");
+  const [type, setType] = useState("All");
+
+  const filtered = useMemo(() => {
+    return PROJECTS.filter((p) => {
+      const inType = type === "All" || p.type === type;
+      const inQuery = `${p.name} ${p.city} ${p.state} ${p.type} ${p.status}`
+        .toLowerCase()
+        .includes(query.toLowerCase());
+      return inType && inQuery;
+    });
+  }, [query, type]);
+
+  const types = ["All", ...Array.from(new Set(PROJECTS.map((p) => p.type)))];
+
+  return (
+    <section id="projects" className="bg-gray-50 py-16">
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
+        <SectionTitle
+          eyebrow="Featured Inventory"
+          title="Projects in Zirakpur & Mohali"
+          subtitle="Choose from curated residential and commercial options across prime micro‑markets."
+        />
+        <div className="mt-8 grid gap-3 md:grid-cols-[1fr_auto]">
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search by name, city, type…"
+            className="w-full rounded-xl border px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          />
+          <select
+            value={type}
+            onChange={(e) => setType(e.target.value)}
+            className="rounded-xl border px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          >
+            {types.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((p) => (
+            <article key={p.name} className="group overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:shadow-md">
+              <div className="aspect-[4/3] w-full bg-[url('https://images.unsplash.com/photo-1460317442991-0ec209397118?q=80&w=1600&auto=format&fit=crop')] bg-cover bg-center" />
+              <div className="p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-lg font-semibold text-gray-900">
+                    {p.name}
+                  </h3>
+                  <span className="rounded-lg bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700">
+                    {p.type}
+                  </span>
+                </div>
+                <div className="mt-1 text-sm text-gray-600">
+                  {p.city}, {p.state} • {p.status}
+                </div>
+                <div className="mt-3 text-sm font-medium text-gray-900">{p.price}</div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {p.tags.map((t) => (
+                    <span key={t} className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-700">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-5 flex items-center gap-3">
+                  <a href="#contact" className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
+                    Enquire
+                  </a>
+                  <a href="#contact" className="text-sm font-medium text-emerald-700 hover:underline">
+                    Schedule a visit →
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {filtered.length === 0 && (
+          <div className="mt-10 rounded-2xl border bg-white p-6 text-center text-sm text-gray-600">
+            No matching projects. Try a different search.
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section id="services" className="py-16">
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
+        <SectionTitle
+          eyebrow="What We Do"
+          title="Services"
+          subtitle="From discovery to handover — we handle the details so you can make confident decisions."
+        />
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map((s) => (
+            <div key={s.title} className="rounded-2xl border bg-white p-6 shadow-sm">
+              <div className="h-10 w-10 rounded-xl bg-emerald-600/10 text-2xl grid place-items-center">🏢</div>
+              <h3 className="mt-4 font-semibold text-gray-900">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-gray-600">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="bg-white py-16">
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
+        <SectionTitle
+          eyebrow="Who We Are"
+          title="About DH Realtor"
+          subtitle="Founded by Sandeep Narwal (Founder & CMO), DH Realtor operates from Unit 60, 2nd Floor, La‑Mer by K.S. Group. We are focused on quality inventory, transparent advisory, and long‑term client relationships."
+        />
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {[
+            {
+              k: "Local Expertise",
+              v: "Deep knowledge of Zirakpur, Mohali & adjoining micro‑markets.",
+            },
+            {
+              k: "Developer Network",
+              v: "Strong associations for early access & better negotiations.",
+            },
+            {
+              k: "After‑Sales",
+              v: "Loan, registry & possession support with a single point of contact.",
+            },
+          ].map((f) => (
+            <div key={f.k} className="rounded-2xl border bg-gray-50 p-6">
+              <div className="text-sm font-semibold text-emerald-700">{f.k}</div>
+              <div className="mt-2 text-sm text-gray-700">{f.v}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FAQ() {
+  const [open, setOpen] = useState(null);
+  const items = [
+    {
+      q: "क्या आप साइट विज़िट अरेंज करते हैं?",
+      a: "जी हाँ, Zirakpur/Mohali में किसी भी शॉर्टलिस्टेड प्रोजेक्ट के लिए पिक‑अप सहित साइट विज़िट अरेंज करते हैं।",
+    },
+    {
+      q: "फाइनेंस / होम‑लोन में मदद मिलती है?",
+      a: "हाँ, प्रमुख बैंक्स/एनबीएफसी के साथ टाई‑अप्स हैं — डॉक्यूमेंटेशन और आवेदन प्रक्रिया में मदद करते हैं।",
+    },
+    {
+      q: "कमीशन/फीस कैसे काम करती है?",
+      a: "डेवलपर‑side brokerage मॉडल पर काम करते हैं। खरीददार के लिए सलाह निशुल्क रखी जाती है।",
+    },
+  ];
+  return (
+    <section id="faq" className="py-16">
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
+        <SectionTitle eyebrow="Good to Know" title="FAQ" />
+        <div className="mx-auto mt-8 max-w-3xl divide-y rounded-2xl border bg-white">
+          {items.map((it, idx) => (
+            <div key={it.q} className="p-5">
+              <button
+                className="flex w-full items-center justify-between gap-4 text-left"
+                onClick={() => setOpen(open === idx ? null : idx)}
+              >
+                <span className="font-medium text-gray-900">{it.q}</span>
+                <span className="text-xl">{open === idx ? "−" : "+"}</span>
+              </button>
+              {open === idx && (
+                <p className="mt-3 text-sm leading-relaxed text-gray-600">{it.a}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [msg, setMsg] = useState("");
+
+  function submit(e) {
+    e.preventDefault();
+    const subject = encodeURIComponent("New Enquiry — DH Realtor Website");
+    const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nMessage: ${msg}`);
+    window.location.href = `mailto:hamitthakur1@gmail.com?subject=${subject}&body=${body}`;
+  }
+
+  return (
+    <section id="contact" className="bg-gray-50 py-16">
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
+        <SectionTitle
+          eyebrow="Get in Touch"
+          title="Contact & Location"
+          subtitle="Call/WhatsApp for quick assistance or drop your details — we’ll get back soon."
+        />
+        <div className="mt-8 grid gap-6 md:grid-cols-5">
+          <div className="md:col-span-3 rounded-2xl border bg-white p-6 shadow-sm">
+            <form onSubmit={submit} className="grid gap-4">
+              <input
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your Name"
+                className="w-full rounded-xl border px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              />
+              <input
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="Phone / WhatsApp"
+                className="w-full rounded-xl border px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              />
+              <textarea
+                rows={4}
+                value={msg}
+                onChange={(e) => setMsg(e.target.value)}
+                placeholder="I’m interested in… (project / budget / location)"
+                className="w-full rounded-xl border px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              />
+              <div className="flex flex-wrap gap-3">
+                <button type="submit" className="rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-700">
+                  Send Enquiry
+                </button>
+                <a
+                  className="rounded-xl border border-emerald-600 px-5 py-3 text-sm font-semibold text-emerald-700 hover:bg-emerald-50"
+                  href="https://wa.me/918556882485?text=Hi%20DH%20Realtor%2C%20I%27d%20like%20to%20discuss%20properties."
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  WhatsApp Now
+                </a>
+              </div>
+            </form>
+            <div className="mt-6 grid gap-2 text-sm text-gray-700">
+              <div><span className="font-medium">Office:</span> Unit 60, 2nd Floor, La‑Mer by K.S. Group</div>
+              <div><span className="font-medium">Phone:</span> +91 85568 82485</div>
+              <div><span className="font-medium">Email:</span> hamitthakur1@gmail.com</div>
+            </div>
+          </div>
+
+          <div className="md:col-span-2 overflow-hidden rounded-2xl border bg-white shadow-sm">
+            {/* Google Maps embed (replace q= with exact location when finalized) */}
+            <iframe
+              title="DH Realtor Location"
+              className="h-full min-h-[320px] w-full"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3430.000000!2d76.851!3d30.642!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3ALa-Mer%20by%20K.S.%20Group!5e0!3m2!1sen!2sin!4v0000000000"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t bg-white">
+      <div className="mx-auto max-w-7xl px-4 py-10 md:px-6">
+        <div className="grid gap-6 md:grid-cols-4">
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="h-9 w-9 rounded-2xl bg-emerald-600 text-white grid place-items-center font-bold">DH</div>
+              <span className="font-semibold">DH Realtor</span>
+            </div>
+            <p className="mt-3 text-sm text-gray-600">Transparent, local and client‑first advisory for homes, retail & offices.</p>
+          </div>
+          <div>
+            <div className="font-semibold text-gray-900">Quick Links</div>
+            <ul className="mt-3 space-y-2 text-sm text-gray-600">
+              <li><a href="#projects" className="hover:text-emerald-700">Projects</a></li>
+              <li><a href="#services" className="hover:text-emerald-700">Services</a></li>
+              <li><a href="#about" className="hover:text-emerald-700">About</a></li>
+              <li><a href="#contact" className="hover:text-emerald-700">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <div className="font-semibold text-gray-900">Areas</div>
+            <ul className="mt-3 space-y-2 text-sm text-gray-600">
+              <li>Zirakpur</li>
+              <li>Mohali</li>
+              <li>Chandigarh Tricity</li>
+            </ul>
+          </div>
+          <div>
+            <div className="font-semibold text-gray-900">Contact</div>
+            <ul className="mt-3 space-y-2 text-sm text-gray-600">
+              <li>Unit 60, 2nd Floor, La‑Mer by K.S. Group</li>
+              <li>+91 85568 82485</li>
+              <li>hamitthakur1@gmail.com</li>
+            </ul>
+            <div className="mt-3 flex gap-3 text-sm">
+              <a href="#" className="rounded-lg border px-3 py-1">Facebook</a>
+              <a href="#" className="rounded-lg border px-3 py-1">Instagram</a>
+              <a href="#" className="rounded-lg border px-3 py-1">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+        <div className="mt-8 border-t pt-6 text-xs text-gray-500">© {new Date().getFullYear()} DH Realtor. All rights reserved.</div>
+      </div>
+    </footer>
+  );
+}
+
+export default function DHRealtorWebsite() {
+  useEffect(() => {
+    // Smooth scroll for same‑page links
+    const links = document.querySelectorAll("a[href^='#']");
+    const onClick = (e) => {
+      const href = e.currentTarget.getAttribute("href");
+      if (href && href.startsWith("#")) {
+        const el = document.querySelector(href);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    };
+    links.forEach((a) => a.addEventListener("click", onClick));
+    return () => links.forEach((a) => a.removeEventListener("click", onClick));
+  }, []);
+
+  return (
+    <div className="min-h-screen scroll-smooth bg-white text-gray-900">
+      <Nav />
+      <Hero />
+      <Projects />
+      <Services />
+      <About />
+      <FAQ />
+      <Contact />
+      <Footer />
+    </div>
+  );
+}
